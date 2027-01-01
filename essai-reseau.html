@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Essai du réseau | Pila nivis</title><link rel="stylesheet" href="css/style.css"></head>
+<body><main class="etroit pile g"><h1>Essai du réseau</h1><p>Ouvrez cette page depuis un ordinateur du collège, puis depuis un téléphone sur le Wi-Fi de l'établissement.</p>
+<div class="bloc"><p id="site"><b>1. Le site :</b> <span class="bon">accessible, puisque cette page s'affiche.</span></p><p><b>2. L'enregistrement des progrès :</b> <span id="base" role="status">essai en cours…</span></p></div>
+<p id="suite"></p><p><a class="lien" href="index.html">Ouvrir Pila nivis</a></p></main>
+<script>globalThis.PILA = {};</script><script src="js/reglages.js"></script>
+<script>
+(async () => {
+  const z = document.getElementById("base"), s = document.getElementById("suite"), dit = (t, c, x) => { z.textContent = t; z.className = c; s.textContent = x || ""; };
+  if (!PILA.serveur) return dit("pas encore réglé.", "faux", "L'adresse Cloudflare manque dans js/reglages.js.");
+  try { const r = await fetch(PILA.serveur.replace(/\/+$/, "") + "/sante", { signal: AbortSignal.timeout(15000) }), o = await r.json();
+    if (o.ok && o.pret) dit("accessible.", "bon", "Tout fonctionne sur ce réseau.");
+    else if (o.ok) dit("accessible, mais le mot de passe du professeur manque.", "faux", "Ajoutez le secret MOT_DE_PASSE chez Cloudflare (12 caractères au moins).");
+    else if (o.erreur === "base-absente") dit("le programme répond, mais pas la base.", "faux", "Ajoutez la liaison DB vers la base pila-nivis chez Cloudflare.");
+    else dit("le programme répond, avec une erreur.", "faux", "Copiez ceci à Claude : " + JSON.stringify(o));
+  } catch { dit("inaccessible.", "faux", "Essayez la même page chez vous. Si elle marche chez vous et pas ici, le réseau du collège bloque l'adresse : demandez au référent numérique d'autoriser " + new URL(PILA.serveur).host + ". Si elle ne marche nulle part, vérifiez le réglage SITES chez Cloudflare."); }
+})();
+</script></body></html>

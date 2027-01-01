@@ -1,0 +1,12 @@
+# Sert seulement à installer le programme en ligne de commande, ou à le tester. L'installation par le site de Cloudflare n'en a pas besoin.
+name = "pila-nivis"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+SITES = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pila-nivis"
+database_id = "a-remplacer"
